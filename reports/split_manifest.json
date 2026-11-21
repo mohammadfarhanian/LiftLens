@@ -1,0 +1,40 @@
+{
+  "strategy": "stratified_row_random_retrospective_only",
+  "seed": 42,
+  "requested_fractions": {
+    "train": 0.6,
+    "dev": 0.2,
+    "calibration": 0.1,
+    "holdout": 0.1
+  },
+  "source_csv_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "row_identity": "zero-based CSV record position, scoped to pinned source SHA-256; NOT customer ID",
+  "assignment_csv_sha256": "bd2f541fb2b177309557153c438fc7c9a7e2f51c183e55d7623b5f674d882860",
+  "counts": {
+    "train": {
+      "rows": 27126,
+      "positives": 3173,
+      "negatives": 23953,
+      "positive_prevalence": 0.11697265
+    },
+    "dev": {
+      "rows": 9042,
+      "positives": 1058,
+      "negatives": 7984,
+      "positive_prevalence": 0.11700951
+    },
+    "calibration": {
+      "rows": 4521,
+      "positives": 529,
+      "negatives": 3992,
+      "positive_prevalence": 0.11700951
+    },
+    "holdout": {
+      "rows": 4522,
+      "positives": 529,
+      "negatives": 3993,
+      "positive_prevalence": 0.11698364
+    }
+  },
+  "limitations": "No stable customer ID or trustworthy complete timestamp. Split is neither customer-disjoint nor prospectively evaluated; same customer may appear in multiple splits."
+}

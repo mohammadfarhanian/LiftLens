@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "liftlens"
+version = "0.1.0"
+description = "Leakage-audited term-deposit propensity ranking (portfolio project)"
+requires-python = ">=3.11,<3.14"
+dependencies = ["pandas>=2.2,<3", "scikit-learn>=1.5,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

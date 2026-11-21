@@ -1,0 +1,28 @@
+{
+  "fitted_rows": 27126,
+  "fitted_split": "train",
+  "dev_rows_transformed_without_fit": 9042,
+  "approved_raw_features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "preprocessed_feature_count": 33,
+  "train_matrix_shape": [
+    27126,
+    33
+  ],
+  "dev_matrix_shape": [
+    9042,
+    33
+  ],
+  "note": "No preprocessor artifact persisted; later model-training must reinstantiate and fit exclusively on training data."
+}

@@ -1,0 +1,66 @@
+{
+  "rows": 45211,
+  "columns": 17,
+  "exact_duplicate_rows": 0,
+  "empty_string_counts": {
+    "age": 0,
+    "job": 0,
+    "marital": 0,
+    "education": 0,
+    "default": 0,
+    "balance": 0,
+    "housing": 0,
+    "loan": 0,
+    "contact": 0,
+    "day": 0,
+    "month": 0,
+    "duration": 0,
+    "campaign": 0,
+    "pdays": 0,
+    "previous": 0,
+    "poutcome": 0,
+    "y": 0
+  },
+  "unknown_literal_counts": {
+    "age": 0,
+    "job": 288,
+    "marital": 0,
+    "education": 1857,
+    "default": 0,
+    "balance": 0,
+    "housing": 0,
+    "loan": 0,
+    "contact": 13020,
+    "day": 0,
+    "month": 0,
+    "duration": 0,
+    "campaign": 0,
+    "pdays": 0,
+    "previous": 0,
+    "poutcome": 36959,
+    "y": 0
+  },
+  "numerical_ranges_approved": {
+    "age": {
+      "min": 18.0,
+      "max": 95.0
+    },
+    "balance": {
+      "min": -8019.0,
+      "max": 102127.0
+    },
+    "pdays": {
+      "min": -1.0,
+      "max": 871.0
+    },
+    "previous": {
+      "min": 0.0,
+      "max": 275.0
+    }
+  },
+  "notes": [
+    "Exact duplicates are row-level; no customer identifier exists to detect same customer across rows.",
+    "The literal 'unknown' is kept as a category; pdays=-1 means no prior contact.",
+    "Values such as balances and previous campaign counts are historical, not current live CRM data."
+  ]
+}

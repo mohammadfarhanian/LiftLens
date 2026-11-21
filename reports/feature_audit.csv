@@ -1,0 +1,17 @@
+feature,source_meaning,observed_when,allow_in_model,reason
+age,customer age,customer record before call,true,Known demographic attribute; validity depends on current CRM record
+job,type of job,customer record before call,true,Existing customer attribute; 'unknown' stays a legitimate category
+marital,marital status,customer record before call,true,"Existing customer attribute, not an outcome of this call"
+education,education level,customer record before call,true,Existing customer attribute; unknown is not missing outcome data
+default,credit in default,bank record before call,true,"Existing bank status available before outreach, if operationally refreshed"
+balance,average yearly account balance,bank record before call,true,"Existing account information, subject to the bank's access rights"
+housing,housing loan status,bank record before call,true,"Existing loan information, not observed from the call"
+loan,personal loan status,bank record before call,true,"Existing loan information, not observed from the call"
+contact,last contact communication type,current call metadata,false,Source records last contact type; not guaranteed known for proposed call
+day,day of month of last contact,current call metadata,false,"Observed for current/last call, not necessarily at prospect selection"
+month,month of last contact,current call metadata,false,"Observed for current/last call, not necessarily at prospect selection"
+duration,duration of last contact in seconds,during/after current call,false,Direct post-contact leakage: duration unavailable before the call
+campaign,current campaign contacts including last contact,during current campaign,false,Includes current contact; raw value is not guaranteed pre-call
+pdays,days since previous-campaign contact (-1: none),previous campaign history,true,"Computable at outreach time from prior history, if available; verify operationally"
+previous,contacts before current campaign,previous campaign history,true,"Historical count exists before current campaign, if history is available"
+poutcome,previous campaign outcome,previous campaign history,true,"Previous campaign result is historical, if stored before new outreach"
