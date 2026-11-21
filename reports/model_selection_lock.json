@@ -1,0 +1,23 @@
+{
+  "calibration_policy": {
+    "assessment_split": "calibration/internal_40pct",
+    "choice_metric": "assessment_brier_score",
+    "chosen_from_independent_assessment": false,
+    "final_refit_split": "full_calibration_if_selected",
+    "fit_split": "calibration/internal_60pct",
+    "minimum_absolute_brier_improvement": 0.0002
+  },
+  "capacity_policy": {
+    "description": "Capacity is fixed to 10% of scored cohort; no causal uplift claim",
+    "fraction": 0.1,
+    "tie_break": "stable_original_cohort_order",
+    "type": "top_fraction_ranked"
+  },
+  "frozen_assignment_sha256": "bd2f541fb2b177309557153c438fc7c9a7e2f51c183e55d7623b5f674d882860",
+  "model_id": "d92ec11403409711",
+  "pre_holdout_test_policy": "Holdout must not inform candidate, calibration or capacity choices",
+  "selected_calibration": "none",
+  "selected_model_family": "catboost",
+  "source_csv_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "status": "LOCKED_BEFORE_FINAL_HOLDOUT__M1_DAY4"
+}

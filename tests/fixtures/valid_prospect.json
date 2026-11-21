@@ -1,0 +1,13 @@
+{
+  "age": 39,
+  "job": "technician",
+  "marital": "married",
+  "education": "secondary",
+  "default": "no",
+  "balance": 1400,
+  "housing": "yes",
+  "loan": "no",
+  "pdays": -1,
+  "previous": 0,
+  "poutcome": "unknown"
+}

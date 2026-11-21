@@ -1,0 +1,19 @@
+name: unit-tests-fixture-only
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v6
+      - name: Verify locked dependencies and unit tests
+        run: |
+          uv sync --frozen
+          uv run pytest -q
+      # Intentionally NO holdout/full-data test here: public UCI data and
+      # fitted local artifacts are not distributed in this repository.

@@ -1,0 +1,140 @@
+{
+  "status": "DEVELOPMENT_ONLY__NOT_FINAL_HOLDOUT",
+  "data_source_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "seed": 42,
+  "train_rows": 27126,
+  "train_positives": 3173,
+  "dev_rows": 9042,
+  "dev_positives": 1058,
+  "approved_features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "trained_raw_feature_names": {
+    "logistic": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "pdays",
+      "previous",
+      "poutcome"
+    ],
+    "catboost": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "pdays",
+      "previous",
+      "poutcome"
+    ]
+  },
+  "candidate_settings": {
+    "logistic": {
+      "max_iter": 1200,
+      "solver": "lbfgs",
+      "random_state": 42
+    },
+    "catboost": {
+      "iterations": 250,
+      "depth": 5,
+      "learning_rate": 0.05,
+      "loss_function": "Logloss",
+      "random_seed": 42,
+      "thread_count": 2,
+      "verbose": false,
+      "allow_writing_files": false
+    }
+  },
+  "capacity_policy": {
+    "fraction": 0.1,
+    "selected_k": 905,
+    "status": "illustrative_fixed_rule__not_yet_finalized"
+  },
+  "metrics": {
+    "random_ranking": {
+      "n_rows": 9042,
+      "n_positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "average_precision_pr_auc": 0.11968822490437897,
+      "roc_auc": 0.5102263837694292,
+      "brier": 0.32872925799823316,
+      "top_k": {
+        "population": 9042,
+        "positives": 1058,
+        "prevalence": 0.11700951117009512,
+        "requested_k": 905,
+        "selected_k": 905,
+        "selected_positives": 105,
+        "precision_at_k": 0.11602209944751381,
+        "lift_at_k": 0.9915612695693949,
+        "positive_capture_rate": 0.09924385633270322
+      }
+    },
+    "logistic": {
+      "n_rows": 9042,
+      "n_positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "average_precision_pr_auc": 0.36522741238688466,
+      "roc_auc": 0.7329308309435507,
+      "brier": 0.08905800679008738,
+      "top_k": {
+        "population": 9042,
+        "positives": 1058,
+        "prevalence": 0.11700951117009512,
+        "requested_k": 905,
+        "selected_k": 905,
+        "selected_positives": 359,
+        "precision_at_k": 0.3966850828729282,
+        "lift_at_k": 3.3901951978610745,
+        "positive_capture_rate": 0.3393194706994329
+      }
+    },
+    "catboost": {
+      "n_rows": 9042,
+      "n_positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "average_precision_pr_auc": 0.4004887749019226,
+      "roc_auc": 0.7505704343469548,
+      "brier": 0.08632791755642032,
+      "top_k": {
+        "population": 9042,
+        "positives": 1058,
+        "prevalence": 0.11700951117009512,
+        "requested_k": 905,
+        "selected_k": 905,
+        "selected_positives": 413,
+        "precision_at_k": 0.456353591160221,
+        "lift_at_k": 3.9001409936396203,
+        "positive_capture_rate": 0.390359168241966
+      }
+    }
+  },
+  "preliminary_choice": "catboost",
+  "choice_reason": "Highest dev average precision (PR-AUC); logistic preferred for near-ties. Calibration and capacity policy must be assessed and locked on Day 4.",
+  "limitations": [
+    "Retrospective stratified row split, not temporal or customer-disjoint.",
+    "Random-ranking comparator uses independent seeded uniform scores, not a trained model.",
+    "Top-k lift is relative to historical prevalence, never causal marketing uplift.",
+    "No labels/scores from calibration or final holdout used in model selection.",
+    "Raw scores are not calibrated; Day 4 calibration analysis is pending."
+  ]
+}

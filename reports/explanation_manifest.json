@@ -1,0 +1,128 @@
+{
+  "status": "DEVELOPMENT_EXPLANATIONS__NO_FINAL_HOLDOUT",
+  "model_id": "d92ec11403409711",
+  "model_artifact_sha256": "07ce37ba2941d783ba7e82ef547fba8857ba0d5ffb804f611334010c53108cdf",
+  "source_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "assignment_sha256": "bd2f541fb2b177309557153c438fc7c9a7e2f51c183e55d7623b5f674d882860",
+  "method": "catboost_native_tree_shap",
+  "explanation_scale": "raw_log_odds_not_probability_points",
+  "calibration_applied_to_served_prediction": false,
+  "global_sample_seed": 71,
+  "global_sample_rows": 160,
+  "global_sample_row_membership_sha256": "a310845501a56b7f90fdf40095f1fef01c23cd2d0cf57d89b2a33a1005ebbf0b",
+  "transformed_feature_count": 33,
+  "global_mean_abs_log_odds": [
+    {
+      "feature": "age",
+      "mean_abs_log_odds": 0.16541937573239734
+    },
+    {
+      "feature": "job",
+      "mean_abs_log_odds": 0.0610594848080256
+    },
+    {
+      "feature": "marital",
+      "mean_abs_log_odds": 0.13506211273155927
+    },
+    {
+      "feature": "education",
+      "mean_abs_log_odds": 0.09127525136097928
+    },
+    {
+      "feature": "default",
+      "mean_abs_log_odds": 0.0030092464057284436
+    },
+    {
+      "feature": "balance",
+      "mean_abs_log_odds": 0.18905284583833343
+    },
+    {
+      "feature": "housing",
+      "mean_abs_log_odds": 0.27531960670497185
+    },
+    {
+      "feature": "loan",
+      "mean_abs_log_odds": 0.07978574143714806
+    },
+    {
+      "feature": "pdays",
+      "mean_abs_log_odds": 0.05578191000742962
+    },
+    {
+      "feature": "previous",
+      "mean_abs_log_odds": 0.030154531276022488
+    },
+    {
+      "feature": "poutcome",
+      "mean_abs_log_odds": 0.16175603863208207
+    }
+  ],
+  "fictional_prospect": {
+    "age": 39,
+    "job": "technician",
+    "marital": "married",
+    "education": "secondary",
+    "default": "no",
+    "balance": 1400,
+    "housing": "yes",
+    "loan": "no",
+    "pdays": -1,
+    "previous": 0,
+    "poutcome": "unknown"
+  },
+  "local": {
+    "base_margin": -2.279396983300665,
+    "raw_margin": -2.590246176921788,
+    "raw_probability": 0.06976880402684034,
+    "served_probability": 0.06976880402684034,
+    "feature_log_odds_contributions": {
+      "age": -0.05032460624069071,
+      "job": 0.0174758506076024,
+      "marital": -0.09731823109730615,
+      "education": -0.037221167621380585,
+      "default": 0.001074606037688683,
+      "balance": 0.17674404694282164,
+      "housing": -0.24549081288361174,
+      "loan": 0.04434190755089768,
+      "pdays": -0.013798280779161055,
+      "previous": -0.025463401828886796,
+      "poutcome": -0.08086910430909539
+    }
+  },
+  "max_additive_reconstruction_error": 3.9968028886505635e-15,
+  "dev_top_10_percent": {
+    "capacity_fraction": 0.1,
+    "population": 9042,
+    "positives": 1058,
+    "prevalence": 0.11700951117009512,
+    "requested_k": 905,
+    "selected_k": 905,
+    "selected_positives": 413,
+    "precision_at_k": 0.456353591160221,
+    "lift_at_k": 3.9001409936396203,
+    "positive_capture_rate": 0.390359168241966
+  },
+  "subgroup_diagnostics": [
+    {
+      "segment": "housing=yes",
+      "rows": 4997,
+      "positives": 371,
+      "prevalence": 0.07424454672803682,
+      "average_prediction": 0.07788076948806409,
+      "brier": 0.06407413488997714
+    },
+    {
+      "segment": "housing=no",
+      "rows": 4045,
+      "positives": 687,
+      "prevalence": 0.16983930778739184,
+      "average_prediction": 0.16629732450425708,
+      "brier": 0.11381917886277793
+    }
+  ],
+  "limits": [
+    "Global views sampled only from development X and never final holdout.",
+    "Local views use an invented prospect, not a real customer.",
+    "Explanations are associative model attributions, not causal effects."
+  ]
+}

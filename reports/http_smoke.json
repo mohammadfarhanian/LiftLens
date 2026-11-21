@@ -1,0 +1,25 @@
+{
+  "status": "REAL_LOCALHOST_HTTP_PASS__FICTIONAL_PROSPECT_ONLY",
+  "timestamp_utc": "2026-11-21T18:35:43.396739+00:00",
+  "model_id": "d92ec11403409711",
+  "model_family": "catboost",
+  "calibration": "none",
+  "checks": {
+    "health": 200,
+    "predict": 200,
+    "batch": 200,
+    "batch_individual_probability_parity": true,
+    "post_call_duration": 422,
+    "unexpected_field": 422,
+    "unsupported_category": 422,
+    "invalid_numeric": 422,
+    "missing_input": 422,
+    "oversized_batch": 422,
+    "empty_batch": 422
+  },
+  "limitations": [
+    "Localhost only",
+    "Only fictional input",
+    "No performance/latency claims"
+  ]
+}

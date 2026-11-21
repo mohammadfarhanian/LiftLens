@@ -1,86 +1,48 @@
-# LiftLens — M0 / Days 1–2 starter
+# LiftLens — explainable marketing propensity and decision API
 
-**Status: M0 under local verification; NOT engineering verified.** This starter
-implements the source/feature contract, frozen split, and data-preparation commands from
-`05_LIFTLENS_PLAN_V3(1).md`. It intentionally has **no models, API, dashboard,
-or claimed performance numbers**.
+**Portfolio case study under local verification.** LiftLens estimates the historical probability of subscription to a term deposit for previously contacted bank customers and ranks a retrospective labelled cohort at a fixed call capacity. It **does not** estimate the incremental effect of contacting a prospect, actual ROI, or guaranteed future conversions.
 
-## Buyer question
+## Client question
 
-Given a fixed calling capacity, which *historically contacted* bank customers
-would a pre-call subscription-propensity model rank highest? This is
-retrospective propensity, **not** causal uplift, contact effectiveness, or ROI.
+With a fixed number of calls, which prospects would a historical response-propensity model prioritize, how reliable are its probabilities, and what model evidence supports its scores?
 
-## Dataset
+## What it contains
 
-Official [UCI Bank Marketing dataset #222](https://archive.ics.uci.edu/dataset/222/bank+marketing),
-`bank-full.csv` (full older version, 45,211 rows expected; license CC BY 4.0).
-The audit records the exact locally downloaded data hash and target prevalence.
-It excludes `duration` and conservative current-contact metadata.
+- An explicit prediction-moment/feature-eligibility contract: 11 conservative pre-contact features, never `duration` or the current-call metadata.
+- A pinned [UCI Bank Marketing `bank-full.csv` variant](https://archive.ics.uci.edu/dataset/222/bank+marketing), SHA-256 audit, 60/20/10/10 frozen stratified row split and a fitted-training-only preprocessing pipeline.
+- A random/dummy baseline, Logistic Regression, and one CatBoost candidate, evaluated with PR-AUC, AUROC, Brier, and precision/lift at the locked top-10% rule.
+- A separate calibration assessment; a locked saved scorer and reproducible local/global native CatBoost SHAP (or a disclosed exact linear fallback for logistic).
+- FastAPI `/health`, `/predict`, `/batch` with strict validated fictional input and bounded batch; one decision-focused Streamlit page.
+- A **single held-out retrospective evaluation** run after the model-selection lock and source/split checks; the command writes the real observed results to `reports/holdout_metrics.json` and appends them to the model card.
 
-## Run on Ubuntu
+## Fast local reproduction (Ubuntu)
 
-Requirements: Python 3.11–3.13, [`uv`](https://docs.astral.sh/uv/) and internet
-access for first install + download.
+Requirements: Python 3.11–3.13, [uv](https://docs.astral.sh/uv/). First run needs network access to install dependencies and obtain the official dataset. `uv.lock` is committed for reproducibility; raw customer records and local model serialization are not distributed.
 
 ```bash
-cd liftlens
-uv lock                   # create lockfile locally (commit it later)
 uv sync --frozen
-uv run pytest -q          # synthetic unit fixtures; no public-data performance claim
+uv run pytest -q
 uv run python scripts/audit_data.py
-uv run python scripts/prepare_data.py   # profile and freeze membership; requires Day-1 audit
+uv run python scripts/prepare_data.py
+uv run python scripts/train.py
+uv run python scripts/calibrate.py
+uv run python scripts/explain.py
+uv run python scripts/smoke_api.py
+uv run python scripts/evaluate.py --split holdout
+uv run python scripts/verify_release.py
+uv run streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-If UCI download fails, download the official archive in a browser, extract
-`bank.zip` then `bank-full.csv`, and run:
+If the official dataset was audited and the frozen model lock already exists, **do not reset or regenerate the split**; the integrity checks protect existing artifacts. The holdout evaluation refuses to overwrite a different earlier result. The model cannot be reselected on holdout evidence.
 
-```bash
-uv run python scripts/audit_data.py --local-csv /full/path/to/bank-full.csv
-```
+The results and reproducibility report appear in `reports/holdout_metrics.json`, `reports/acceptance.md`, and `docs/model_card.md`. The draft portfolio text is `docs/case_study.md`. The `tests/` suite uses **synthetic test fixtures**, and GitHub Actions—once pushed—tests only fixtures; neither independently reproduces full-dataset metrics without the audited UCI run.
 
-Expected Day-1 evidence after a successful download:
+## API and app
 
-- `reports/source_ledger.md` — actual row count, positive prevalence, hashes, license and limitations.
-- `reports/source_manifest.json` — pinned CSV hash; later audits refuse silent replacement.
-- `reports/feature_audit.csv` — all 16 inputs, time availability and inclusion reason.
-- `docs/decisions.md` — unresolved approvals and split choice.
+Run the API with `uv run uvicorn liftlens.api:app --host 127.0.0.1 --port 8765`. `/predict` accepts exactly the 11 feature fields; extra `duration` returns HTTP 422. `/batch` accepts 1–25 prospects. Use `tests/fixtures/valid_prospect.json` as a **fictional** example; do not supply private bank data to a public demo. `uv run python scripts/smoke_api.py` starts its own temporary localhost service and tests valid/negative cases.
 
-**Important:** tests alone prove the policy code behaves as expected, not that
-source data has been downloaded or that future training/inference will obey
-it. Those integrations will be tested as they are implemented.
+## Evidence / limitations
 
-## Local-only Git history
+Outputs are from a retrospective row-random split (not customer-disjoint, not chronological). The original bank's contact-selection process creates selection bias. Model explanations are associations on the model's raw log-odds scale, not causal effects. A real production setting would require reliable CRM feature availability, external temporal validation, permissions/privacy review, live outcome monitoring and customer consent/contract controls.
 
-After the actual source audit passes, consider starting local Git (do not push):
-
-```bash
-git init
-git add .
-git commit -m "M0: establish source and pre-call feature contract"
-```
-
-`data/raw/` is intentionally ignored. Reports and the `uv.lock` belong in Git
-once generated. This starter should live in its own repository when published;
-you can link to the other portfolio projects from a shared portfolio index.
-
-## Day-2 decision: a retrospective stratified split
-
-`bank-full.csv` has no stable customer ID or complete timestamps. Day-2 freezes
-seed-42 stratified **row-level** train/dev/calibration/holdout partitions in
-60/20/10/10 proportions, not prospective or customer-disjoint evaluation.
-The dataset's reported row order is not enough to independently verify date
-boundaries. We do NOT claim this is the best estimate of live campaign results.
-
-The source hash and per-record zero-based row positions identify the split;
-`reports/split_assignments.csv` and `reports/split_manifest.json` are checked
-on rerun and are never overwritten silently. `prepare_data.py` profiles the
-source, then fits a temporary preprocessing transformer **only on training rows**
-and transforms dev rows for a schema/safety check; it saves no fitted model.
-The final holdout must be used exactly once after model selection is locked.
-
-Day-2 evidence: `reports/data_profile.json`, `split_assignments.csv`,
-`split_manifest.json`, and `preprocessing_audit.json`.
-
-Run tests and both audits again after updating the repository. No CatBoost, API,
-Streamlit or metrics have been implemented yet.
+Project is **not publicly release-approved** until the owner reviews dataset usage/attribution, approves the PDP scope decision in `docs/decisions.md` (or implements PDP), verifies a genuine browser demonstration, and obtains independent CI evidence after GitHub publication. No actual client engagement or deployed marketing campaign is claimed.

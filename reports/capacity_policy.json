@@ -1,0 +1,138 @@
+{
+  "status": "RETROSPECTIVE_DEVELOPMENT_ONLY",
+  "model_id": "d92ec11403409711",
+  "model_family": "catboost",
+  "served_probabilities": "raw",
+  "dev_rows": 9042,
+  "dev_positives": 1058,
+  "selected_dev_metrics": {
+    "n_rows": 9042,
+    "n_positives": 1058,
+    "prevalence": 0.11700951117009512,
+    "average_precision_pr_auc": 0.4004887749019226,
+    "roc_auc": 0.7505704343469548,
+    "brier": 0.08632791755642032,
+    "top_k": {
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 905,
+      "selected_k": 905,
+      "selected_positives": 413,
+      "precision_at_k": 0.456353591160221,
+      "lift_at_k": 3.9001409936396203,
+      "positive_capture_rate": 0.390359168241966
+    }
+  },
+  "capacity_curve": [
+    {
+      "capacity_fraction": 0.0,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 0,
+      "selected_k": 0,
+      "selected_positives": 0,
+      "precision_at_k": null,
+      "lift_at_k": null,
+      "positive_capture_rate": 0.0
+    },
+    {
+      "capacity_fraction": 0.05,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 453,
+      "selected_k": 453,
+      "selected_positives": 264,
+      "precision_at_k": 0.5827814569536424,
+      "lift_at_k": 4.980633207726687,
+      "positive_capture_rate": 0.2495274102079395
+    },
+    {
+      "capacity_fraction": 0.1,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 905,
+      "selected_k": 905,
+      "selected_positives": 413,
+      "precision_at_k": 0.456353591160221,
+      "lift_at_k": 3.9001409936396203,
+      "positive_capture_rate": 0.390359168241966
+    },
+    {
+      "capacity_fraction": 0.15,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 1357,
+      "selected_k": 1357,
+      "selected_positives": 506,
+      "precision_at_k": 0.3728813559322034,
+      "lift_at_k": 3.1867610778251256,
+      "positive_capture_rate": 0.4782608695652174
+    },
+    {
+      "capacity_fraction": 0.2,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 1809,
+      "selected_k": 1809,
+      "selected_positives": 560,
+      "precision_at_k": 0.3095632946379215,
+      "lift_at_k": 2.645625056820497,
+      "positive_capture_rate": 0.5293005671077504
+    },
+    {
+      "capacity_fraction": 0.3,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 2713,
+      "selected_k": 2713,
+      "selected_positives": 660,
+      "precision_at_k": 0.24327312937707335,
+      "lift_at_k": 2.0790885026724926,
+      "positive_capture_rate": 0.6238185255198487
+    },
+    {
+      "capacity_fraction": 0.5,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 4521,
+      "selected_k": 4521,
+      "selected_positives": 810,
+      "precision_at_k": 0.17916390179163902,
+      "lift_at_k": 1.5311909262759924,
+      "positive_capture_rate": 0.7655954631379962
+    },
+    {
+      "capacity_fraction": 1.0,
+      "population": 9042,
+      "positives": 1058,
+      "prevalence": 0.11700951117009512,
+      "requested_k": 9042,
+      "selected_k": 9042,
+      "selected_positives": 1058,
+      "precision_at_k": 0.11700951117009512,
+      "lift_at_k": 1.0,
+      "positive_capture_rate": 1.0
+    }
+  ],
+  "fixed_10pct_capacity": {
+    "capacity_fraction": 0.1,
+    "population": 9042,
+    "positives": 1058,
+    "prevalence": 0.11700951117009512,
+    "requested_k": 905,
+    "selected_k": 905,
+    "selected_positives": 413,
+    "precision_at_k": 0.456353591160221,
+    "lift_at_k": 3.9001409936396203,
+    "positive_capture_rate": 0.390359168241966
+  },
+  "note": "Observed historical subscription ranking; not incremental response or an actual campaign outcome"
+}
