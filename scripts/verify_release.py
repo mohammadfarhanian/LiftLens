@@ -33,9 +33,9 @@ def command(args: list[str], *, timeout: int) -> dict:
 def verify_files() -> dict:
     required = ("source_manifest.json", "split_manifest.json", "model_selection_lock.json",
                 "dev_metrics.json", "calibration.json", "explanation_manifest.json",
-                "holdout_metrics.json", "http_smoke.json")
+                "holdout_metrics.json", "http_smoke.json", "pdp_manifest.json")
     sources = {name: json.loads((REPORT / name).read_text(encoding="utf-8")) for name in required}
-    src, split, lock, dev, cal, explanation, holdout, smoke = (sources[name] for name in required)
+    src, split, lock, dev, cal, explanation, holdout, smoke, pdp = (sources[name] for name in required)
     model_path = ROOT / "artifacts" / "propensity_model.joblib"
     model_sha = hashlib.sha256(model_path.read_bytes()).hexdigest()
     checks = {
@@ -67,6 +67,14 @@ def verify_files() -> dict:
             (ROOT / "docs" / "model_card.md").read_text(encoding="utf-8")),
         "development_choice_matches_final_lock": (
             dev["preliminary_choice"] == lock["selected_model_family"]),
+        "pdp_same_served_artifact_and_development_only": (
+            pdp["status"] == "DEVELOPMENT_ONLY_DESCRIPTIVE_PARTIAL_DEPENDENCE"
+            and pdp["model_id"] == lock["model_id"]
+            and pdp["source_csv_sha256"] == lock["source_csv_sha256"]
+            and pdp["model_artifact_sha256"] == model_sha
+            and pdp["development_sample_rows"] > 0
+            and len(pdp["curve"]) == len(pdp["age_grid"])
+            and (REPORT / "age_partial_dependence.png").is_file()),
     }
     if not all(checks.values()):
         raise ValueError("Inconsistent evidence: " + ", ".join(k for k, v in checks.items() if not v))
@@ -88,6 +96,7 @@ def main() -> int:
                 packages[p] = "NOT_INSTALLED"
         uv = command(["uv", "--version"], timeout=10)
         git = command(["git", "rev-parse", "HEAD"], timeout=10)
+        git_status = command(["git", "status", "--porcelain"], timeout=10)
         all_ok = test["passed"] and smoke["passed"]
         lines = [
             "# LiftLens — M3 local engineering acceptance evidence",
@@ -98,7 +107,8 @@ def main() -> int:
             f"- OS: `{platform.platform()}`",
             f"- Python: `{platform.python_version()}`",
             f"- uv: `{uv['stdout'] if uv['passed'] else 'not recorded'}`",
-            f"- Git commit: `{git['stdout'] if git['passed'] else 'not yet committed'}`",
+            f"- Git HEAD **at verification time** (not proof of a clean tree): `{git['stdout'] if git['passed'] else 'not available'}`",
+            f"- Git worktree at verification time: **{'DIRTY / uncommitted files present' if git_status['passed'] and git_status['stdout'] else 'CLEAN' if git_status['passed'] else 'not determined'}**",
             f"- Model ID: `{checks['model_id']}`",
             f"- Source CSV SHA-256: `{checks['source_sha256']}`",
             f"- Model artifact SHA-256: `{checks['model_sha256']}`",
@@ -116,7 +126,7 @@ def main() -> int:
                   smoke["stderr"] if not smoke["passed"] else "", "```",
                   "", "## Pending / deliberately unclaimed",
                   "- Manual Streamlit browser inspection (charts, capacity slider, fictional prediction, provenance): PENDING.",
-                  "- PDP omission from original scope: BLOCKED until owner records approval in `docs/decisions.md`; otherwise implement PDP.",
+                  "- Original PDP scope: implemented as descriptive age PDP on development records; independent/manual review of new chart remains pending.",
                   "- Clean machine / independent GitHub Actions run and URL: PENDING until repository is pushed.",
                   "- Dataset attribution and redistribution-rights check: PENDING owner sign-off.",
                   "- Genuine demo screenshot/video and final Upwork publication: PENDING portfolio pass.",
@@ -128,7 +138,7 @@ def main() -> int:
         (REPORT / "acceptance.md").write_text("\n".join(line for line in lines if line is not None), encoding="utf-8")
         print(f"M3 verification: {'LOCAL_CHECKS_PASSED' if all_ok else 'LOCAL_CHECKS_FAILED'}; model ID: {checks['model_id']}")
         print(f"pytest={'PASS' if test['passed'] else 'FAIL'}, localhost HTTP={'PASS' if smoke['passed'] else 'FAIL'}, evidence consistency=PASS")
-        print("Remaining: browser/manual UI, owner PDP decision, independent CI, rights/release approval")
+        print("Remaining: manual review of age PDP, independent CI, rights/release approval")
         print("Evidence: reports/acceptance.md")
         return 0 if all_ok else 1
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:

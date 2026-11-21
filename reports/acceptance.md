@@ -1,12 +1,13 @@
 # LiftLens — M3 local engineering acceptance evidence
 
-- Verification run (UTC): 2026-11-21T18:35:43.704234+00:00
+- Verification run (UTC): 2026-11-21T18:55:19.647377+00:00
 - Automation state: **LOCAL_CHECKS_PASSED**
 - **NOT** ENGINEERING_VERIFIED or PORTFOLIO_READY: manual demo, scope approval, independent CI and rights review remain open.
 - OS: `Linux-7.0.0-43-generic-x86_64-with-glibc2.43`
 - Python: `3.13.16`
 - uv: `uv 0.13.4 (x86_64-unknown-linux-gnu)`
-- Git commit: `d92708c878bdae917dad97b92b107a48177e50f8`
+- Git HEAD **at verification time** (not proof of a clean tree): `04a399f97132744709408bb1339d6d82f3ed5aac`
+- Git worktree at verification time: **DIRTY / uncommitted files present**
 - Model ID: `d92ec11403409711`
 - Source CSV SHA-256: `d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d`
 - Model artifact SHA-256: `07ce37ba2941d783ba7e82ef547fba8857ba0d5ffb804f611334010c53108cdf`
@@ -17,19 +18,19 @@
 - `uv run python scripts/verify_release.py` — ran verification below
 - `python -m pytest -q` — **PASS** (exit 0)
 - `python scripts/smoke_api.py` — **PASS** (exit 0)
-- Cross-report/model/source consistency — **PASS** (8 comparisons)
+- Cross-report/model/source consistency — **PASS** (9 comparisons)
 
 ### pytest output
 ```text
-........................................................................ [ 97%]
-..                                                                       [100%]
+........................................................................ [ 94%]
+....                                                                     [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.13/site-packages/fastapi/testclient.py:1
   /home/mohammad/mohammad/liftlens/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-74 passed, 1 warning in 1.61s
+76 passed, 1 warning in 1.52s
 
 ```
 
@@ -43,7 +44,7 @@ Evidence: reports/http_smoke.json
 
 ## Pending / deliberately unclaimed
 - Manual Streamlit browser inspection (charts, capacity slider, fictional prediction, provenance): PENDING.
-- PDP omission from original scope: BLOCKED until owner records approval in `docs/decisions.md`; otherwise implement PDP.
+- Original PDP scope: implemented as descriptive age PDP on development records; independent/manual review of new chart remains pending.
 - Clean machine / independent GitHub Actions run and URL: PENDING until repository is pushed.
 - Dataset attribution and redistribution-rights check: PENDING owner sign-off.
 - Genuine demo screenshot/video and final Upwork publication: PENDING portfolio pass.

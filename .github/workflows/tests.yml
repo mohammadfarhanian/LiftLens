@@ -1,9 +1,11 @@
-name: unit-tests-fixture-only
+name: liftlens-tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
 jobs:
-  tests:
+  unit-tests-fixtures:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,9 +13,42 @@ jobs:
         with:
           python-version: '3.13'
       - uses: astral-sh/setup-uv@v6
-      - name: Verify locked dependencies and unit tests
+      - name: Unit tests (synthetic fixtures ONLY)
         run: |
           uv sync --frozen
           uv run pytest -q
-      # Intentionally NO holdout/full-data test here: public UCI data and
-      # fitted local artifacts are not distributed in this repository.
+
+  independent-public-data-reproduction:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: astral-sh/setup-uv@v6
+      - name: Restore locked environment
+        run: uv sync --frozen
+      - name: Source, splits, development, locked scorer, explanations
+        run: |
+          uv run python scripts/audit_data.py
+          uv run python scripts/prepare_data.py
+          uv run python scripts/train.py
+          uv run python scripts/calibrate.py
+          uv run python scripts/explain.py
+          uv run python scripts/pdp.py
+      - name: Evaluate frozen holdout and check local HTTP
+        run: |
+          uv run python scripts/evaluate.py --split holdout
+          uv run python scripts/verify_release.py
+      - name: Keep aggregate evidence (not raw data or model files)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: liftlens-independent-evidence
+          path: |
+            reports/
+            docs/model_card.md
+            docs/case_study.md
+          if-no-files-found: warn

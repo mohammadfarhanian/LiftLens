@@ -83,7 +83,7 @@ def calibration_plot(report: dict) -> go.Figure:
 def fictional_form() -> tuple[dict, bool]:
     """A bounded fiction-only demo, not a CRM/customer data-entry form."""
     st.subheader("Score a fictional prospect")
-    st.caption("Invent a sample record. No customer records are uploaded or stored.")
+    st.caption("Use fictional values only. Do not enter real customer or bank records.")
     with st.form("fictional_prospect"):
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -136,7 +136,7 @@ def main():
     c3.metric("Development AUROC", f"{metrics['roc_auc']:.3f}")
     c4.metric("Development prevalence", f"{metrics['prevalence']:.1%}")
     st.caption(f"Development records: {metrics['n_rows']:,}; positive subscriptions: {metrics['n_positives']:,}. "
-               "Final holdout has NOT been evaluated in this dashboard.")
+               "This dashboard displays development metrics only; final holdout results are documented separately.")
 
     st.divider()
     st.subheader("Capacity vs. historical capture")
@@ -167,6 +167,25 @@ def main():
         st.caption(f"Mean absolute {explanation['method']} contribution, grouped to original "
                    f"features over {explanation['global_sample_rows']} development samples; not causal effects.")
         st.image(str(REPORT / "global_explanation.png"), width="stretch")
+
+    # Optional descriptive PDP uses only frozen DEVELOPMENT inputs and the
+    # identical saved scorer; keep this out of the main buyer decision flow.
+    pdp_path = REPORT / "pdp_manifest.json"
+    if pdp_path.exists():
+        try:
+            pdp = read_report("pdp_manifest.json")
+            if (pdp["model_id"] != scorer.model_id
+                    or pdp["source_csv_sha256"] != explanation["source_sha256"]
+                    or pdp["model_artifact_sha256"] != explanation["model_artifact_sha256"]):
+                raise ValueError("PDP evidence does not match the displayed saved model")
+            with st.expander("Additional model sensitivity: age partial dependence"):
+                st.caption("Development sample only. Average predictions when age is changed "
+                           "but other fields are held fixed. This can create unrealistic feature "
+                           "combinations and is NOT a causal estimate.")
+                st.image(str(REPORT / "age_partial_dependence.png"), width="stretch")
+        except (OSError, ValueError, KeyError) as exc:
+            st.error(f"PDP report validation failed: {exc}")
+            st.stop()
 
     st.divider()
     record, submitted = fictional_form()

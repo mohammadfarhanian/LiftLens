@@ -1,0 +1,70 @@
+{
+  "status": "DEVELOPMENT_ONLY_DESCRIPTIVE_PARTIAL_DEPENDENCE",
+  "model_id": "d92ec11403409711",
+  "model_artifact_sha256": "07ce37ba2941d783ba7e82ef547fba8857ba0d5ffb804f611334010c53108cdf",
+  "source_csv_sha256": "d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d",
+  "development_sample_seed": 71,
+  "development_sample_rows": 160,
+  "development_row_ids_sha256": "a310845501a56b7f90fdf40095f1fef01c23cd2d0cf57d89b2a33a1005ebbf0b",
+  "modified_feature": "age",
+  "age_grid": [
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75
+  ],
+  "curve": [
+    {
+      "age": 25,
+      "mean_predicted_probability": 0.17897966758961778
+    },
+    {
+      "age": 30,
+      "mean_predicted_probability": 0.12102679169558886
+    },
+    {
+      "age": 35,
+      "mean_predicted_probability": 0.11248585211119293
+    },
+    {
+      "age": 40,
+      "mean_predicted_probability": 0.10956013082269023
+    },
+    {
+      "age": 45,
+      "mean_predicted_probability": 0.10892607635935843
+    },
+    {
+      "age": 50,
+      "mean_predicted_probability": 0.10362072691023076
+    },
+    {
+      "age": 55,
+      "mean_predicted_probability": 0.10348084852727013
+    },
+    {
+      "age": 60,
+      "mean_predicted_probability": 0.13119049500670796
+    },
+    {
+      "age": 65,
+      "mean_predicted_probability": 0.31555137185225623
+    },
+    {
+      "age": 70,
+      "mean_predicted_probability": 0.3813847572694562
+    },
+    {
+      "age": 75,
+      "mean_predicted_probability": 0.38412957727986086
+    }
+  ],
+  "limitation": "Average model scores when age alone is varied while other historical fields stay fixed; correlated/unrealistic combinations are possible. NOT a causal effect or a recommended intervention. No holdout labels or data used."
+}

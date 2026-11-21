@@ -8,4 +8,10 @@ data/raw/
 *.egg-info/
 .DS_Store
 
+# Private/generated artifacts and local secrets — never ship these
 artifacts/
+.env
+.env.*
+*.pem
+*.key
+*.log
