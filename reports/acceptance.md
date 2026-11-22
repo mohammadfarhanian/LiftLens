@@ -1,12 +1,12 @@
 # LiftLens — M3 local engineering acceptance evidence
 
-- Verification run (UTC): 2026-11-22T14:50:31.627608+00:00
+- Verification run (UTC): 2026-11-22T14:52:53.667035+00:00
 - Automation state: **LOCAL_CHECKS_PASSED**
 - **NOT** ENGINEERING_VERIFIED or PORTFOLIO_READY: manual demo, scope approval, independent CI and rights review remain open.
 - OS: `Linux-7.0.0-43-generic-x86_64-with-glibc2.43`
 - Python: `3.13.16`
 - uv: `uv 0.13.4 (x86_64-unknown-linux-gnu)`
-- Git HEAD **at verification time** (not proof of a clean tree): `164cacafce1a233bd6ea06cfc41af16347f0d8a3`
+- Git HEAD **at verification time** (not proof of a clean tree): `985436f0902a55036c4392a7c894ba3f930e429d`
 - Git worktree at verification time: **DIRTY / uncommitted files present**
 - Model ID: `d92ec11403409711`
 - Source CSV SHA-256: `d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d`
@@ -30,7 +30,7 @@
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-76 passed, 1 warning in 1.67s
+76 passed, 1 warning in 1.49s
 
 ```
 
