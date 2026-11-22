@@ -7,6 +7,7 @@ ONLY if all checks succeed. Uses a fictional fixture, never customer data.
 from __future__ import annotations
 
 import json
+import tempfile
 import socket
 import subprocess
 import sys
@@ -33,22 +34,34 @@ def main() -> int:
     url = f"http://127.0.0.1:{port}"
     cmd = [sys.executable, "-m", "uvicorn", "liftlens.api:app",
            "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning"]
-    process = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL,
-                               stderr=subprocess.PIPE, text=True)
+    # Keep startup output in a file, not an unread PIPE (which can block a child
+    # that emits enough output). Print the last lines only on failure.
+    startup_log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
+    process = subprocess.Popen(
+        cmd, cwd=ROOT, stdout=startup_log, stderr=subprocess.STDOUT, text=True
+    )
+    last_health = "no HTTP response"
+    last_connection_error = "none"
     try:
-        with httpx.Client(timeout=2.0) as client:
-            deadline = time.monotonic() + 25
+        # Local requests must never use HTTP(S)_PROXY environment settings.
+        with httpx.Client(timeout=2.0, trust_env=False) as client:
+            deadline = time.monotonic() + 60
             while True:
                 if process.poll() is not None:
-                    raise RuntimeError("API startup exited; check the saved model and locked reports")
+                    raise RuntimeError(f"API process exited with code {process.returncode}")
                 try:
                     health = client.get(url + "/health")
                     if health.status_code == 200:
                         break
-                except httpx.RequestError:
-                    pass
+                    last_health = f"HTTP {health.status_code}: {health.text[:300]}"
+                except httpx.RequestError as exc:
+                    last_connection_error = f"{type(exc).__name__}: {exc}"
                 if time.monotonic() >= deadline:
-                    raise TimeoutError("Local API startup readiness deadline exceeded")
+                    raise TimeoutError(
+                        "Local API startup readiness deadline exceeded after 60s; "
+                        f"last health response={last_health}; "
+                        f"last connection error={last_connection_error}"
+                    )
                 time.sleep(0.15)
 
             assert health.json()["model_loaded"] is True
@@ -95,8 +108,16 @@ def main() -> int:
             print("/health=200, /predict=200, /batch=200; batch parity=PASS; 7 negative cases=422")
             print("Evidence: reports/http_smoke.json")
             return 0
-    except (Exception, AssertionError) as exc:
+    except Exception as exc:
         print(f"Day-6 HTTP smoke FAILED: {exc}", file=sys.stderr)
+        startup_log.flush()
+        startup_log.seek(0)
+        log_tail = startup_log.read()[-6000:]
+        if log_tail.strip():
+            print("--- API subprocess startup output (last 6000 chars) ---", file=sys.stderr)
+            print(log_tail, file=sys.stderr)
+        else:
+            print("--- API subprocess emitted no startup output ---", file=sys.stderr)
         return 1
     finally:
         if process.poll() is None:
@@ -106,6 +127,7 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             process.kill()
             process.communicate(timeout=4)
+        startup_log.close()
 
 
 if __name__ == "__main__":
