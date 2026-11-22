@@ -1,12 +1,12 @@
 # LiftLens — M3 local engineering acceptance evidence
 
-- Verification run (UTC): 2026-11-21T18:55:19.647377+00:00
-- Automation state: **LOCAL_CHECKS_PASSED**
+- Verification run (UTC): 2026-11-22T14:42:43.257507+00:00
+- Automation state: **LOCAL_CHECKS_FAILED**
 - **NOT** ENGINEERING_VERIFIED or PORTFOLIO_READY: manual demo, scope approval, independent CI and rights review remain open.
 - OS: `Linux-7.0.0-43-generic-x86_64-with-glibc2.43`
 - Python: `3.13.16`
 - uv: `uv 0.13.4 (x86_64-unknown-linux-gnu)`
-- Git HEAD **at verification time** (not proof of a clean tree): `04a399f97132744709408bb1339d6d82f3ed5aac`
+- Git HEAD **at verification time** (not proof of a clean tree): `1f65896146094939d1965bb43af828ac90feefb0`
 - Git worktree at verification time: **DIRTY / uncommitted files present**
 - Model ID: `d92ec11403409711`
 - Source CSV SHA-256: `d1513ec63b385506f7cfce9f2c5caa9fe99e7ba4e8c3fa264b3aaf0f849ed32d`
@@ -17,7 +17,7 @@
 ## Checks executed now
 - `uv run python scripts/verify_release.py` — ran verification below
 - `python -m pytest -q` — **PASS** (exit 0)
-- `python scripts/smoke_api.py` — **PASS** (exit 0)
+- `python scripts/smoke_api.py` — **FAIL** (exit 1)
 - Cross-report/model/source consistency — **PASS** (9 comparisons)
 
 ### pytest output
@@ -30,16 +30,14 @@
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-76 passed, 1 warning in 1.52s
+76 passed, 1 warning in 1.90s
 
 ```
 
 ### Actual localhost HTTP output
 ```text
-Actual HTTP smoke: PASS; model ID: d92ec11403409711
-/health=200, /predict=200, /batch=200; batch parity=PASS; 7 negative cases=422
-Evidence: reports/http_smoke.json
-
+(no stdout)
+Day-6 HTTP smoke FAILED: Local API startup readiness deadline exceeded
 ```
 
 ## Pending / deliberately unclaimed
@@ -52,6 +50,6 @@ Evidence: reports/http_smoke.json
 
 ## Gates
 - G0-G4: supported by source, dataset, split, API and explanation evidence.
-- G5 local regression and localhost HTTP: PASS; independent CI still pending.
+- G5 local regression and localhost HTTP: FAILED; independent CI still pending.
 - G6 polished screenshot/README/case study: draft present, manual screenshot pending.
 - G7 publication and scope approval: PENDING.
